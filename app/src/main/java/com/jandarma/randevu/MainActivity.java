@@ -6,8 +6,6 @@ import android.os.Bundle;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.webkit.WebSettings;
-import android.webkit.WebChromeClient;
-import android.webkit.WebResourceRequest;
 
 public class MainActivity extends Activity {
 
@@ -21,14 +19,15 @@ public class MainActivity extends Activity {
         setContentView(webView);
 
         WebSettings settings = webView.getSettings();
+
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
 
         webView.setWebViewClient(new WebViewClient());
 
-        webView.setWebChromeClient(new WebChromeClient());
-
-        webView.loadUrl("https://jandarmarandevu.netlify.app/");
+        webView.loadUrl(
+            "https://jandarmarandevu.netlify.app/"
+        );
     }
 
     @Override
