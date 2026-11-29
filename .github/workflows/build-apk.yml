@@ -1,3 +1,4 @@
+
 name: Build Android APK
 
 on:
@@ -22,12 +23,12 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Android SDK kur
-        uses: android-actions/setup-android@v3
-
-      - name: SDK paketlerini yukle
+      - name: Android SDK lisanslari
         run: |
-          yes | sdkmanager --licenses
+          yes | sdkmanager --licenses || true
+
+      - name: Android SDK paketleri
+        run: |
           sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Gradle kur
@@ -35,10 +36,10 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: APK derle
+      - name: APK olustur
         run: gradle assembleDebug
 
-      - name: APK dosyasini kaydet
+      - name: APK kaydet
         uses: actions/upload-artifact@v4
         with:
           name: JandarmaRandevu-APK
