@@ -1,7 +1,7 @@
 
 name: Build Android APK
-unzip -o app.zip -d .
-on:gradle assembleDebug --stacktrace
+
+on:
   workflow_dispatch:
   push:
     branches:
@@ -37,7 +37,9 @@ jobs:
           gradle-version: 8.9
 
       - name: Build APK
-        run: gradle assembleDebug --stacktrace
+        run: |
+          unzip -o app.zip -d .
+          gradle assembleDebug --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
