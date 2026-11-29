@@ -1,7 +1,7 @@
 
 name: Build Android APK
-
-on:
+unzip -o app.zip -d .
+on:gradle assembleDebug --stacktrace
   workflow_dispatch:
   push:
     branches:
