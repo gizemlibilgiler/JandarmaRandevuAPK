@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Kodları indir
+      - name: Kodlari indir
         uses: actions/checkout@v4
 
       - name: Java kur
@@ -22,18 +22,23 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Android araçlarını kur
+      - name: Android SDK kur
         uses: android-actions/setup-android@v3
+
+      - name: SDK paketlerini yukle
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Gradle kur
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      - name: APK oluştur
+      - name: APK derle
         run: gradle assembleDebug
 
-      - name: APK dosyasını kaydet
+      - name: APK dosyasini kaydet
         uses: actions/upload-artifact@v4
         with:
           name: JandarmaRandevu-APK
